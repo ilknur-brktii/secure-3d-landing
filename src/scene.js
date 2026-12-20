@@ -83,6 +83,7 @@ export function createScene(canvas, { reducedMotion = false } = {}) {
   const state = { x: 1.3, y: 0, rx: 1.15, ry: 0.4, rz: -0.35, scale: 1, glow: 1.6 };
   const pointer = { x: 0, y: 0 };
   let spread = 1;
+  let sizeFactor = 1;
   let lift = 0;
 
   function resize() {
@@ -92,8 +93,11 @@ export function createScene(canvas, { reducedMotion = false } = {}) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const narrow = w / h < 0.9;
-    // On portrait screens the ring sits small and centred above the text.
-    spread = narrow ? 0.1 : Math.min(1, (w / h) / 1.6);
+    // Wide screens: ring beside the text. Squarer screens: smaller ring pushed
+    // further to the side. Portrait screens: small ring centred above the text.
+    const wideness = Math.min(1, (w / h) / 1.6);
+    spread = narrow ? 0.1 : Math.sqrt(wideness);
+    sizeFactor = narrow ? 0.5 : wideness;
     lift = narrow ? 0.95 : 0;
   }
   resize();
@@ -111,7 +115,7 @@ export function createScene(canvas, { reducedMotion = false } = {}) {
     const float = reducedMotion ? 0 : Math.sin(t * 0.8) * 0.06;
     ring.position.set(state.x * spread, state.y + lift + float, 0);
     ring.rotation.set(state.rx + pointer.y * 0.15, state.ry + pointer.x * 0.25 + (reducedMotion ? 0 : t * 0.05), state.rz);
-    ring.scale.setScalar(state.scale * (lift > 0 ? 0.5 : 1));
+    ring.scale.setScalar(state.scale * sizeFactor);
     sensorMat.emissiveIntensity = state.glow;
     if (!reducedMotion) dust.rotation.y = t * 0.01;
     renderer.render(scene, camera);
