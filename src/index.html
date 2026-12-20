@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Fallback policy for hosts that cannot send headers. The real policy is sent as an HTTP header (see public/_headers). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Nova Ring: your health, quietly measured</title>
+  <meta name="description" content="Nova Ring is a fictional smart ring used to demonstrate a fast, secure 3D product page built with Three.js and GSAP.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <img class="poster" src="poster.jpg" alt="" aria-hidden="true">
+
+  <header class="nav">
+    <a class="logo" href="#top">nova<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#finish">Finishes</a>
+      <a href="#specs">Specs</a>
+      <a class="btn btn-small" href="#order">Pre-order</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="panel hero" data-step="0">
+      <p class="eyebrow">Introducing Nova Ring</p>
+      <h1>Your health,<br>quietly measured.</h1>
+      <p class="lead">Sleep, heart rate and recovery from a 4&nbsp;gram titanium ring. No screen, no buzzing, seven days per charge.</p>
+      <div class="actions">
+        <a class="btn" href="#order">Pre-order · $299</a>
+        <a class="link" href="#features">See how it works →</a>
+      </div>
+    </section>
+
+    <section class="panel right" id="features" data-step="1">
+      <p class="eyebrow">01 · Sleep</p>
+      <h2>Wake up to a score, not a guess.</h2>
+      <p>Infrared sensors on the inside of the band track every sleep stage and turn the night into one honest number.</p>
+    </section>
+
+    <section class="panel" data-step="2">
+      <p class="eyebrow">02 · Heart</p>
+      <h2>Your pulse, every five minutes.</h2>
+      <p>Resting heart rate and heart-rate variability, measured in the background and charted over weeks, not seconds.</p>
+    </section>
+
+    <section class="panel right" id="finish" data-step="3">
+      <p class="eyebrow">03 · Finishes</p>
+      <h2>Three finishes. One quiet design.</h2>
+      <p>Pick a finish to preview it in 3D.</p>
+      <div class="swatches" role="radiogroup" aria-label="Ring finish">
+        <button class="swatch active" data-finish="titanium" role="radio" aria-checked="true"><i class="dot titanium"></i>Titanium</button>
+        <button class="swatch" data-finish="gold" role="radio" aria-checked="false"><i class="dot gold"></i>Gold</button>
+        <button class="swatch" data-finish="stealth" role="radio" aria-checked="false"><i class="dot stealth"></i>Stealth</button>
+      </div>
+    </section>
+
+    <section class="panel center" id="specs" data-step="4">
+      <p class="eyebrow">Specs</p>
+      <h2>Small ring. Serious numbers.</h2>
+      <dl class="specs">
+        <div><dt>Weight</dt><dd>4 g</dd></div>
+        <div><dt>Battery</dt><dd>7 days</dd></div>
+        <div><dt>Water</dt><dd>100 m</dd></div>
+        <div><dt>Sensors</dt><dd>PPG · IR · Temp</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel center cta" id="order" data-step="5">
+      <h2>Ships this spring.</h2>
+      <p>Free sizing kit with every pre-order.</p>
+      <a class="btn" href="#top">Pre-order · $299</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Nova Ring is a fictional product. This page is a portfolio demo of a secure 3D website.</p>
+  </footer>
+  <noscript><p class="noscript">The 3D preview needs JavaScript. All content is still readable without it.</p></noscript>
+</body>
+</html>
